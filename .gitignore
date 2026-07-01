@@ -1,0 +1,14 @@
+.idea/
+venv/
+*.pyc
+*.csv
+*.xlsx
+*.xls
+.pytest_cache/
+.joblib
+*.zip
+*.joblib
+*.log
+.m
+*.m
+__pycache__
