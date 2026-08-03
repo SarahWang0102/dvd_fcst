@@ -143,7 +143,8 @@ class ReportDbData:
                "from wind.AShareConsensusRollingData where est_dt = "
                "("
                "select max(est_dt) from wind.AShareConsensusRollingData "
-               f"where est_dt <= '{ref_date_str}' and s_info_windcode = '{stock_id}' and rolling_type = 'FY1' and benchmark_yr = '{report_benchmark_str}'"
+               f"where est_dt <= '{ref_date_str}' and s_info_windcode = '{stock_id}' and rolling_type = 'FY1' "
+               f"and benchmark_yr = '{report_benchmark_str}' "
                ") "
                f"and s_info_windcode = '{stock_id}' and rolling_type = 'FY1' and benchmark_yr = '{report_benchmark_str}'")
 
@@ -876,7 +877,7 @@ class IndexDividendForecast:
         # 构建结果container
         for ref_date_ in self.trading_date_list:
             df_ret = self.get_components_dividend_forecast_per_day(ref_date_)
-            df_ret.to_csv(f"cmpnt_dvd_fcst_{ref_date_.strftime('YYMMDD')}.csv", index=False)
+            df_ret.to_csv(f"cmpnt_dvd_fcst_{ref_date_.strftime('%Y%m%d')}.csv", index=False)
 
     def cal_index_dividend(self, df_components_dividend):
         """
@@ -1002,15 +1003,16 @@ def logging_config(level=None):
         level=level,
         format='%(asctime)s %(name)s %(levelname)-8s %(message)s'
     )
+
 if __name__ == '__main__':
     rq.init()
     logging_config()
 
     index_id = '000905.SH'
-    start_date = datetime.date(2026, 5, 1)
+    start_date = datetime.date(2026, 4, 27)
     end_date = datetime.date(2026, 5, 28)
     idf = IndexDividendForecast(start_date, end_date, index_id)
-    idf.set_future_contract_metrics()
-    idf.set_metrics(start_date)
-    # res = idf.save_components_dividend_forecast()
+    # idf.set_future_contract_metrics()
+    # idf.set_metrics(start_date)
+    res = idf.save_components_dividend_forecast()
     print('')
